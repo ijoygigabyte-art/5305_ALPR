@@ -1,0 +1,8 @@
+# YOLOv8 License Plate Detection Dataset Configuration
+path: c:/data/5305_final/5305_ALPR-main/data/l3_dataset # absolute path to dataset root
+train: images/train  # train images (relative to 'path')
+val: images/val      # val images (relative to 'path')
+
+# Classes
+names:
+  0: plate

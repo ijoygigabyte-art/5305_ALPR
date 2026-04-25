@@ -14,8 +14,8 @@ class MoG2WakeUp:
             detectShadows=detectShadows
         )
         # Threshold: What percentage of pixels in the ROI must change to trigger L2?
-        # Set to 15% as per PRD
-        self.trigger_threshold_ratio = 0.15 
+        # Set to 5% to be more sensitive to small vehicles
+        self.trigger_threshold_ratio = 0.05 
         
     def process_frame(self, frame, roi=None):
         """
@@ -46,4 +46,4 @@ class MoG2WakeUp:
         
         is_triggered = change_ratio > self.trigger_threshold_ratio
         
-        return is_triggered, frame
+        return is_triggered, frame, fg_mask
